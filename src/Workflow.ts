@@ -8,10 +8,6 @@ export interface Schedule {
   cron: string;
 }
 
-type ubuntuVersions = "22.04" | "20.04" | "latest";
-type macOSVersions = "13" | "12" | "11" | "latest";
-type windowsVersions = "2022" | "2019" | "latest";
-
 type SelfHostedRunnerLabels =
   | "windows"
   | "linux"
@@ -22,9 +18,26 @@ type SelfHostedRunnerLabels =
   | string;
 
 export type Runners =
-  | `ubuntu-${ubuntuVersions}`
-  | `macos-${macOSVersions}`
-  | `windows-${windowsVersions}`
+  | "ubuntu-slim"
+  | "ubuntu-latest"
+  | "ubuntu-26.04"
+  | "ubuntu-24.04"
+  | "ubuntu-22.04"
+  | "ubuntu-26.04-arm"
+  | "ubuntu-24.04-arm"
+  | "ubuntu-22.04-arm"
+  | "windows-latest"
+  | "windows-2025"
+  | "windows-2025-vs2026"
+  | "windows-2022"
+  | "windows-11-arm"
+  | "windows-11-vs2026-arm"
+  | "macos-latest"
+  | "macos-26"
+  | "macos-15"
+  | "macos-15-intel"
+  | "macos-26-intel"
+  | "xcode-27"
   | ["self-hosted", ...SelfHostedRunnerLabels[]];
 
 type PermissionValue = "read" | "write" | "none";
