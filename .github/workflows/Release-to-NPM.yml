@@ -13,11 +13,11 @@ jobs:
         with:
           fetch-depth: 0
       - name: 'Setup Node.js - 14.x.x'
-        uses: 'actions/setup-node@38d90ce44d5275ad62cc48384b3d8a58c500bb5f'
+        uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         with:
           node-version: '>=14.18'
           cache: 'npm'
-      - uses: 'actions/cache@v2'
+      - uses: 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         name: 'Cache Node Modules'
         with:
           path: '~/.npm'
@@ -38,11 +38,11 @@ jobs:
         with:
           fetch-depth: 0
       - name: 'Setup Node.js - 14.x.x'
-        uses: 'actions/setup-node@38d90ce44d5275ad62cc48384b3d8a58c500bb5f'
+        uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         with:
           node-version: '>=14.18'
           cache: 'npm'
-      - uses: 'actions/cache@v2'
+      - uses: 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         name: 'Cache Node Modules'
         with:
           path: '~/.npm'
@@ -51,12 +51,12 @@ jobs:
       - name: 'Install Node modules'
         run: 'npm ci'
       - name: 'Publish to NPM'
-        uses: 'JS-DevTools/npm-publish@0f451a94170d1699fd50710966d48fb26194d939'
+        uses: 'JS-DevTools/npm-publish@adb65b3e0d15329b47ad3b279d8b5afd05ef77ad'
         with:
           token: '${{ secrets.NPM_TOKEN }}'
           registry: 'https://registry.npmjs.org/'
       - name: 'Publish to GitHub'
-        uses: 'JS-DevTools/npm-publish@0f451a94170d1699fd50710966d48fb26194d939'
+        uses: 'JS-DevTools/npm-publish@adb65b3e0d15329b47ad3b279d8b5afd05ef77ad'
         with:
           token: '${{ secrets.GITHUB_TOKEN }}'
           registry: 'https://npm.pkg.github.com'
