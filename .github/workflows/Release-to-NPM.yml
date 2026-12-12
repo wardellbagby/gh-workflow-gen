@@ -54,6 +54,8 @@ jobs:
           restore-keys: '${{ runner.os }}-node-'
       - name: 'Install Node modules'
         run: 'npm ci'
+      - name: 'Build'
+        run: 'npm run build'
       - name: 'Update npm'
         run: 'npm install -g npm@latest'
       - name: 'Publish to NPM'

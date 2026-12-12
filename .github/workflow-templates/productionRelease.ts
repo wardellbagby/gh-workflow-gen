@@ -25,6 +25,12 @@ export const productionRelease: AppWorkflow = {
       steps: [
         ...basicSetup,
         {
+          // dist/ is gitignored and npm-publish doesn't run prepublishOnly,
+          // so it has to be built here or it won't be in the package.
+          name: "Build",
+          run: "npm run build",
+        },
+        {
           // Trusted publishing requires npm 11.5.1 or newer.
           name: "Update npm",
           run: "npm install -g npm@latest",
