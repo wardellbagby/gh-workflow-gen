@@ -10,10 +10,10 @@ export const basicSetup: AppStep[] = [
     },
   },
   {
-    name: "Setup Node.js - 14.x.x",
+    name: "Setup Node.js - 24.x.x",
     uses: SETUP_NODE,
     with: {
-      "node-version": ">=14.18",
+      "node-version": "24",
       cache: "npm",
     },
   },

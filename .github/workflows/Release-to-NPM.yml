@@ -12,10 +12,10 @@ jobs:
         uses: 'actions/checkout@5a4ac9002d0be2fb38bd78e4b4dbde5606d7042f'
         with:
           fetch-depth: 0
-      - name: 'Setup Node.js - 14.x.x'
+      - name: 'Setup Node.js - 24.x.x'
         uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         with:
-          node-version: '>=14.18'
+          node-version: '24'
           cache: 'npm'
       - uses: 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         name: 'Cache Node Modules'
@@ -41,10 +41,10 @@ jobs:
         uses: 'actions/checkout@5a4ac9002d0be2fb38bd78e4b4dbde5606d7042f'
         with:
           fetch-depth: 0
-      - name: 'Setup Node.js - 14.x.x'
+      - name: 'Setup Node.js - 24.x.x'
         uses: 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         with:
-          node-version: '>=14.18'
+          node-version: '24'
           cache: 'npm'
       - uses: 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         name: 'Cache Node Modules'
