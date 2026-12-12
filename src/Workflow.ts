@@ -67,6 +67,7 @@ export interface Job<
   "runs-on": Runners;
   needs?: Array<string | Job<VersionT>> | string | Job<VersionT>;
   if?: string;
+  permissions?: Permissions;
   steps: Step<VersionT>[];
 }
 
