@@ -32,6 +32,10 @@ jobs:
     needs:
       - 'test'
     runs-on: 'ubuntu-latest'
+    permissions:
+      contents: 'read'
+      packages: 'write'
+      id-token: 'write'
     steps:
       - name: 'Checkout the current branch'
         uses: 'actions/checkout@5a4ac9002d0be2fb38bd78e4b4dbde5606d7042f'
@@ -50,10 +54,11 @@ jobs:
           restore-keys: '${{ runner.os }}-node-'
       - name: 'Install Node modules'
         run: 'npm ci'
+      - name: 'Update npm'
+        run: 'npm install -g npm@latest'
       - name: 'Publish to NPM'
         uses: 'JS-DevTools/npm-publish@adb65b3e0d15329b47ad3b279d8b5afd05ef77ad'
         with:
-          token: '${{ secrets.NPM_TOKEN }}'
           registry: 'https://registry.npmjs.org/'
       - name: 'Publish to GitHub'
         uses: 'JS-DevTools/npm-publish@adb65b3e0d15329b47ad3b279d8b5afd05ef77ad'

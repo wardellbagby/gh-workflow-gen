@@ -16,13 +16,24 @@ export const productionRelease: AppWorkflow = {
       name: "Release to NPM registry",
       needs: test,
       "runs-on": "ubuntu-latest",
+      permissions: {
+        contents: "read",
+        packages: "write",
+        // Required for npm trusted publishing (OIDC).
+        "id-token": "write",
+      },
       steps: [
         ...basicSetup,
         {
+          // Trusted publishing requires npm 11.5.1 or newer.
+          name: "Update npm",
+          run: "npm install -g npm@latest",
+        },
+        {
+          // No token: authenticates through npm trusted publishing (OIDC).
           name: "Publish to NPM",
           uses: NPM_PUBLISH,
           with: {
-            token: "${{ secrets.NPM_TOKEN }}",
             registry: "https://registry.npmjs.org/",
           },
         },
